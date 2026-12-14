@@ -1,0 +1,104 @@
+/* 배포본(frame.html) 틀로 옮김 — 오프화이트 바탕, 공식 로고 머리글, 작은 영문 라벨 + 가벼운 국문 제목, 짙은 바닥글
+   발표 틀은 1792 폭 고정 비율 → 좌우 여백 64, 50:50 가운데 24 */
+:root{--paper:#FDFDF8;--m:64px;--g:24px;--hd:72px;--stone:#EEEDE7}
+body{background:var(--paper)}
+
+/* 머리글 */
+.hd{background:rgba(253,253,248,.96);border-bottom:0;padding:0 var(--m);height:var(--hd)}
+.hd .mk{width:142px}
+.hd .mk svg{height:auto!important;width:142px!important}
+.hd nav{gap:30px}
+.hd nav a{font-family:Quicksand,Pretendard,sans-serif;font-weight:500;font-size:14px;letter-spacing:0;padding:4px 0;border-radius:0;color:var(--ink);opacity:.62}
+.hd nav a.on,.hd nav a:hover{background:none;opacity:1}
+
+/* 히어로 */
+.hero{margin-top:var(--hd);display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - var(--hd));min-height:760px;max-height:1100px;background:var(--start);overflow:hidden}
+.hero .hl{display:flex;flex-direction:column;justify-content:space-between;padding:56px var(--m) 64px}
+.hero .info{font-size:16px;line-height:1.6;font-weight:500}
+.hero .logo svg{width:100%;height:auto;overflow:visible}
+.hero .tag-en{font-weight:500;font-size:18px}
+.hero .hr{position:relative;display:flex;align-items:flex-end;justify-content:center}
+.hero .hr{padding-bottom:64px}
+.hero .hr .p{position:relative;z-index:1;height:86%;width:auto;max-width:none;margin-right:16%}
+.hero .hr .gy{position:absolute;right:var(--m);bottom:64px;height:calc((min(100vh,1100px) - var(--hd)) * .66)!important}
+.hero .hr .gy svg{height:100%;width:auto;overflow:visible}
+.hero .hb{display:flex;align-items:center;gap:40px}
+.hero .hb .lulu{width:150px}.hero .hb .lulu svg{width:150px!important;height:auto}
+.logo.draw path{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.33,0,.15,1) forwards}
+.logo.draw circle{opacity:0;transform:translateY(-120px);animation:drop .5s cubic-bezier(.33,0,.15,1) 1.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes drop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.logo.draw path{animation:none;stroke-dashoffset:0}.logo.draw circle{animation:none;opacity:1;transform:none}}
+
+main{padding:0 var(--m)}
+.ch{padding-top:180px}
+.ch:first-of-type{padding-top:180px}
+
+/* 장 머리: 배포본 식 (작은 영문 라벨 → 가벼운 국문 제목 | 설명) */
+.lbl{display:block;font-family:Quicksand,Pretendard,sans-serif;font-weight:500;font-size:15px;letter-spacing:0;color:var(--ink)}
+.lbl.s{font-size:14px;color:var(--sub)}
+.head{margin:14px 0 48px}
+.head h2{font-size:48px;font-weight:500;letter-spacing:-.035em}
+.head h3{font-size:34px;font-weight:500;letter-spacing:-.03em}
+.head p{font-size:17px;color:var(--ink-70,#4A4545)}
+.sub .lbl+.head{margin-top:14px}
+
+/* 굵기 정리: 큰 글자는 굵기 대신 크기로 */
+.stat .n{font-weight:500}
+.stat h4,.txt h4{font-weight:600}
+.rows .w,.wall .v h4,.kw li{font-weight:500}
+.big{font-weight:600}
+
+/* 판 바탕을 배포본 stone 으로 */
+.pn{border-radius:0}
+.pn.white{background:#fff}
+.pn.ret,.colors .c-ret,.sym .band.ret{background:#fff}
+.cap{color:var(--ink-50,#6E6A69)}
+
+/* 바닥글 (배포본 site-footer 꼴) */
+.sf{margin-top:180px;padding:120px var(--m) 56px;background:var(--ink);color:var(--paper)}
+.sf-wrap{max-width:none}
+.sf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:72px;border-bottom:1px solid rgba(253,253,248,.18)}
+.sf-mark{width:520px}.sf-mark svg{width:100%;height:auto}
+.sf-nav{display:grid;gap:10px;justify-items:end;font-family:Quicksand,Pretendard,sans-serif;font-weight:500;font-size:18px;line-height:1.3}
+.sf-nav a{color:inherit;text-decoration:none;opacity:.86}.sf-nav a:hover{opacity:1}
+.sf-info{display:grid;grid-template-columns:6fr 2fr 2fr 2fr;gap:40px;padding:40px 0 48px}
+.sf-cr{grid-template-columns:3fr 5fr 4fr;padding-top:0}
+.sf-lulu{width:140px}.sf-lulu svg{width:140px!important;height:auto;color:var(--paper)!important}
+.sf-brand p{margin-top:16px;font-size:14px;font-weight:500;color:rgba(253,253,248,.6)}
+.sf-col h2{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:0;color:rgba(253,253,248,.5)}
+.sf-col p{font-size:14px;line-height:1.7;color:rgba(253,253,248,.86)}
+.sf-notice{padding-top:24px;border-top:1px solid rgba(253,253,248,.18);font-size:13px;line-height:1.7;color:rgba(253,253,248,.6)}
+#closing{padding-bottom:0}
+
+@media (max-width:900px){
+  :root{--m:20px;--g:12px;--hd:60px}
+  .hd .mk,.hd .mk svg{width:112px!important}
+  .hero{grid-template-columns:1fr;height:auto;max-height:none;min-height:0}
+  .hero .hl{padding:32px var(--m);gap:40px}
+  .hero .hr{height:520px}.hero .hr .lulu{bottom:24px}
+  .ch,.ch:first-of-type{padding-top:110px}
+  .head h2{font-size:30px}.head h3{font-size:24px}
+  .sf{padding:72px var(--m) 40px}.sf-top{display:block}.sf-mark{width:240px}
+  .sf-nav{justify-items:start;grid-template-columns:repeat(2,auto);justify-content:start;column-gap:28px;margin-top:36px;font-size:16px}
+  .sf-info,.sf-cr{grid-template-columns:1fr;row-gap:28px}
+}
+
+/* 글만 든 판은 상자 없이 (배포본처럼 사진 옆 열에 바로) */
+.pn.bare{background:none;box-shadow:none;border-radius:0;padding:8px 0 0 0;overflow:visible}
+.pn.bare .k{font-family:Quicksand,Pretendard,sans-serif;font-weight:500;font-size:14px;color:var(--sub)}
+.two>.pn.bare:last-child{padding-left:clamp(0px,3vw,56px)}.two>.pn.bare:first-child{padding-right:clamp(0px,3vw,56px)}
+/* 06-2 Return 판: 그림 바탕과 같은 종이색이라 안쪽 상자가 보이지 않게 */
+#kv3 .pn.ret{background:#FDFDF8;box-shadow:inset 0 0 0 1px rgba(20,15,15,.08)}
+/* 01-4 인사이트 판 */
+.insb{padding:88px 56px!important}
+.big.ins{font-size:56px;max-width:1100px}
+@media (max-width:900px){
+  .insb{padding:40px 24px!important}
+  .big.ins{font-size:28px;line-height:1.35}
+  .hero .hr{height:auto;aspect-ratio:1/1.1;padding-bottom:24px}
+  .hero .hr .gy{right:var(--m);bottom:24px;height:62%!important}
+  .hero .hr .p{height:88%;margin-right:22%}
+  .hero .hb{gap:20px;flex-wrap:wrap}
+  .hero .hb .lulu{width:110px}
+}
